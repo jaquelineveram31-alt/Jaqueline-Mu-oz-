@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Derivadas</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,.4);
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+.resultado{
+    margin-top:20px;
+    background:#0f172a;
+    padding:15px;
+    border-radius:10px;
+}
+
+.ejemplos{
+    margin-top:20px;
+    font-size:14px;
+    color:#cbd5e1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📘 Calculadora de Derivadas de Jaqueline</h1>
+
+<input type="text" id="funcion"
+placeholder="Ejemplo: x^3+2*x^2-5*x">
+
+<button onclick="derivar()">
+Calcular Derivada
+</button>
+
+<div class="resultado" id="resultado">
+Ingrese una función.
+</div>
+
+<div class="ejemplos">
+<b>Ejemplos:</b><br>
+x^2<br>
+3*x^3+2*x<br>
+sin(x)<br>
+cos(x)<br>
+tan(x)<br>
+ln(x)<br>
+exp(x)
+</div>
+
+</div>
+
+<script>
+
+function derivar(){
+
+let funcion =
+document.getElementById("funcion").value;
+
+try{
+
+let derivada =
+math.derivative(funcion,'x');
+
+document.getElementById("resultado").innerHTML =
+`
+<h3>Resultado</h3>
+<p><b>f(x):</b> ${funcion}</p>
+<p><b>f'(x):</b> ${derivada.toString()}</p>
+`;
+
+}catch(error){
+
+document.getElementById("resultado").innerHTML =
+`
+<h3>Error</h3>
+<p>Expresión no válida.</p>
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
